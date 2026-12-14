@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-224145-27FB-ExpandedFlagGraphConnectivityAndGirth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7a55e5615da154f478969efd9cd700fb271362af58b1a60b6747520f5e608b31",
+      "source": {
+        "revision": "fbf8ac9ac3c93ecb2a81f2c4aaeb6db8da45e8e7",
+        "path": "README.md",
+        "sha256": "af9dee358caed84ac0ad9a9aa9bab74aa4c55d4e6e849a7bee6e6db6df7271ee",
+        "authors": [
+          "Carlos E. Frasser"
+        ],
+        "locator": "Section Six, subsection Five, Problem Four, page twenty-one, the three named invariants",
+        "prior_credit": "Carlos E. Frasser posed the three invariant questions. The fixed Trureturing theorem proves all three formulas for the original family."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every finite symmetric $2$-$(v,k,1)$ design $\\mathcal D$ with $k\\ge 3$ and every integer $K\\ge 1$, determine the vertex connectivity, edge connectivity, and girth of its expanded flag graph $G_K(\\mathcal D)$.\n\nProve the following values.\n$$\n\\kappa(G_K(\\mathcal D))=k,\\qquad\n\\lambda(G_K(\\mathcal D))=\\min\\{k+K-1,\\,k(k-1)\\},\\qquad\n\\operatorname{girth}(G_K(\\mathcal D))=3.\n$$\n\nVertex connectivity is the minimum size of a vertex set whose deletion disconnects the graph or leaves at most one vertex. Edge connectivity is the greatest nonnegative integer threshold $n$ for which deleting any set of fewer than $n$ edges leaves the graph connected. Girth is the length of a shortest cycle.",
+          "title": "Vertex connectivity, edge connectivity, and girth of expanded flag graphs",
+          "value": "Determines the minimum vertex and edge cuts and the shortest cycle length throughout the expanded flag graph family. The edge connectivity eventually stabilizes as the point cliques grow."
+        },
+        "zh": {
+          "statement": "给定任意有限对称 $2$-$(v,k,1)$ 设计 $\\mathcal D$，其中 $k\\ge 3$。对每个整数 $K\\ge 1$，求其扩张旗图 $G_K(\\mathcal D)$ 的点连通度、边连通度与围长。\n\n证明下列等式。\n$$\n\\kappa(G_K(\\mathcal D))=k,\\qquad\n\\lambda(G_K(\\mathcal D))=\\min\\{k+K-1,\\,k(k-1)\\},\\qquad\n\\operatorname{girth}(G_K(\\mathcal D))=3.\n$$\n\n点连通度是删去后使图不连通或至多剩下一个顶点的顶点集的最小大小。边连通度是最大的非负整数阈值 $n$，使得任意删去少于 $n$ 条边后图仍连通。围长是最短圈的长度。",
+          "title": "扩张旗图的点连通度、边连通度与围长",
+          "value": "确定整个扩张旗图族的最小点割、最小边割和最短圈长，并给出边连通度在点团增大时达到的稳定值。"
+        }
+      }
+    }
+  }
 }
