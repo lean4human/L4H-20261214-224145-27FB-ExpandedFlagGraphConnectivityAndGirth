@@ -11,7 +11,7 @@ private theorem frasserExpandedFlagGraph_eq {P : Type u} {B : Type v}
     frasserExpandedFlagGraph I K = FrasserFlagAutomorphisms.graph I K := by
   ext x y <;> cases x <;> cases y <;> rfl
 
-theorem wishpool_solution : wishpool_target_prop.{u, v} := by
+theorem wishpool_solution : wishpool_target_prop := by
   intro P B I K k pointFintype blockFinite pointNonempty vertexDecEq
     hsym hk hjoin hblock hK
   letI : Fintype (FrasserFlag I) := Fintype.ofFinite _
