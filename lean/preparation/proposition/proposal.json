@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\kappa(G_K(\\mathcal D))=k",
+      "id": "vertex-connectivity",
+      "lean_fragment": "sInf (frasserVertexCutSizes G) = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lambda(G_K(\\mathcal D))=\\min\\{k+K-1,\\,k(k-1)\\}",
+      "id": "edge-connectivity",
+      "lean_fragment": "IsGreatest {n : ℕ | G.IsEdgeConnected n} (min (k + K - 1) (k * (k - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{girth}(G_K(\\mathcal D))=3",
+      "id": "girth",
+      "lean_fragment": "G.girth = 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f506e142cfac127c92ac504713046d5c570edf07",
+  "reading": {
+    "en": {
+      "contribution": "The minimum vertex cut has the block size. The edge connectivity is the smaller of the cut around one clone and the cut around all vertices associated with a point. Three flags from a block attain the shortest cycle length.",
+      "credit": "Carlos E. Frasser posed the three questions in Problem 4. His block-clique construction already yields the girth. The cited Trureturing theorem gives both minimum cut values and formalizes all three formulas.",
+      "motivation": "Frasser asks for the vertex connectivity, edge connectivity and girth of the graphs obtained by replacing each point of a finite symmetric design with a clique.",
+      "statement": "This entry formalizes the three named invariants in Problem 4.\n\nFor every finite symmetric $2$-$(v,k,1)$ design $\\mathcal D$ with $k\\ge 3$ and every integer $K\\ge 1$, determine the vertex connectivity, edge connectivity, and girth of its expanded flag graph $G_K(\\mathcal D)$.\n\nProve the following values.\n$$\n\\kappa(G_K(\\mathcal D))=k,\\qquad\n\\lambda(G_K(\\mathcal D))=\\min\\{k+K-1,\\,k(k-1)\\},\\qquad\n\\operatorname{girth}(G_K(\\mathcal D))=3.\n$$\n\nVertex connectivity is the minimum size of a vertex set whose deletion disconnects the graph or leaves at most one vertex. Edge connectivity is the greatest nonnegative integer threshold $n$ for which deleting any set of fewer than $n$ edges leaves the graph connected. Girth is the length of a shortest cycle.",
+      "title": "Vertex connectivity, edge connectivity, and girth of expanded flag graphs"
+    },
+    "zh": {
+      "contribution": "最小点割大小等于区组大小。边连通度由隔离一个克隆与分离某点的所有关联顶点这两种割中较小者决定。同一区组的三个旗构成最短圈。",
+      "credit": "Carlos E. Frasser 提出三项问题。他的区组团构造已蕴含围长。所引 Trureturing 定理给出两种最小割的大小，并形式化三个公式。",
+      "motivation": "Frasser 在问题四中要求确定有限对称设计经点团展开后所得图的点连通度、边连通度和围长。",
+      "statement": "本题形式化问题四中明列的三个图不变量。\n\n给定任意有限对称 $2$-$(v,k,1)$ 设计 $\\mathcal D$，其中 $k\\ge 3$。对每个整数 $K\\ge 1$，求其扩张旗图 $G_K(\\mathcal D)$ 的点连通度、边连通度与围长。\n\n证明下列等式。\n$$\n\\kappa(G_K(\\mathcal D))=k,\\qquad\n\\lambda(G_K(\\mathcal D))=\\min\\{k+K-1,\\,k(k-1)\\},\\qquad\n\\operatorname{girth}(G_K(\\mathcal D))=3.\n$$\n\n点连通度是删去后使图不连通或至多剩下一个顶点的顶点集的最小大小。边连通度是最大的非负整数阈值 $n$，使得任意删去少于 $n$ 条边后图仍连通。围长是最短圈的长度。",
+      "title": "扩张旗图的点连通度、边连通度与围长"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-224145-27FB-ExpandedFlagGraphConnectivityAndGirth",
+  "review_scope": {
+    "boundary_cases": "k=3 与 K=1 均取到。K=1 时两种连通度皆为 k。K=(k−1)² 时两种最小边割候选同大。K=0 只见于上游带区组三点前提的围长引理，超出原问题的展开参数范围。",
+    "correspondence": {
+      "conclusion": "点割大小集合的最小值为 k，严格删边阈值的最大可行值为 min(k+K−1,k(k−1))，最短圈长为 3。",
+      "correspondence": "README.md 的双语题名、题面、假设与来源同 admin-current.json 的双语字段逐字匹配，三条公式和参数范围一致。Target.lean 5–27 复现 Definition 3.1，34–46 实现同一全称域和三项结论。上游 908–933 在同一域给出同向合取。",
+      "definitions": "Definition 3.1 的点团 C_p 对应 Sum.inl (p,i) 且 i∈Fin K，旗 (p,b) 对应 Sum.inr 上满足 I p b 的点区组对。四个匹配分支给出同一点的异克隆相邻、克隆与本点旗相邻的两种方向、同区组的异旗相邻。对称和无环证明实现无向简单图。 点割在补集的诱导图上判定，边割以删边后的全体顶点对可达性判定，围长为最短圈长度。",
+      "hypotheses": "点和区组等势，每区组恰有 k 个点，任意两异点恰有一个公共区组。有限性与 v≥1 保证存在区组，继而 v≥k≥3。对任意 p，经 p 的各区组把其余点划分为大小 k−1 的集合，故 r_p(k−1)=v−1。因 k−1>0，各 r_p 相等。数旗得 vr=vk，所以 r=k 且 v=k(k−1)+1。不同区组至多交于一点，固定区组的 k 个点各有 k−1 个别的区组，这些名单互不重叠，共有 v−1 个，因此任意异区组恰交一点。",
+      "reviewer": "site-review-N2Pvzba_EQMdfumIgIy2dI97zez98YzNl3o-ntldOXM",
+      "scope": "Problem 4 还邀请研究 “other structural properties of the constructed families”。该段未指定其余性质与所求结论，三项冻结目标只覆盖逐字列举的点连通度、边连通度和围长。全文的这一开放范围继续保留。",
+      "source_statement": "Carlos E. Frasser，arXiv:2612.17499v1，§6.5 Problem 4，第 21 页。以 §2.1、§3.1 和 Definition 3.1 界定对象及参数。三项答案写成一个合取命题。"
+    },
+    "dependencies": "Target.lean 导入 Mathlib，三项读取分别用自然数 sInf、SimpleGraph.IsEdgeConnected 与 IsGreatest、SimpleGraph.girth。该数学核对由关联计数、割构造和区组三角形给出，并与所引 Trureturing 源码对照。",
+    "domains": "对每个有限非空的对称指标一设计，统一量化点型 P、区组型 B 和关联 I，以及所有自然数 k≥3 和 K>0。这与源文任取整数 K≥1 等价。 Fintype P 与 Finite B 足以建立旗及顶点的有限性。对有限类型可选取这些实例和经典可判等，未添加数学分类条件。",
+    "nonvacuity": "Fano 平面给出 k=3 的实例。以 F₂³ 的七个非零向量为点，区组为 {a,b,a+b}。任一异点对唯一决定一个这样的三元组，每个三元组含三对，故有 21/3=7 个区组。任取 K≥1 都得到实例。一般假设下有 v(k+K) 个顶点，且 v=k(k−1)+1。",
+    "preparer": "site-publication-f506e142cfac127c92ac504713046d5c570edf07",
+    "reviewer": "site-review-N2Pvzba_EQMdfumIgIy2dI97zez98YzNl3o-ntldOXM",
+    "source_sha256": "84220c993a867b38672351a2d57e4f4f0836569ba017378cabbb19782aa63b10",
+    "target_digest": "7a55e5615da154f478969efd9cd700fb271362af58b1a60b6747520f5e608b31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Carlos E. Frasser"
+    ],
+    "locator": "Section Six, subsection Five, Problem Four, page twenty-one, the three named invariants",
+    "path": "README.md",
+    "prior_credit": "Carlos E. Frasser posed the three invariant questions. The fixed Trureturing theorem proves all three formulas for the original family.",
+    "revision": "f506e142cfac127c92ac504713046d5c570edf07",
+    "sha256": "84220c993a867b38672351a2d57e4f4f0836569ba017378cabbb19782aa63b10"
+  },
+  "source_digest": "84220c993a867b38672351a2d57e4f4f0836569ba017378cabbb19782aa63b10",
+  "sources": {
+    "README.md": {
+      "sha256": "84220c993a867b38672351a2d57e4f4f0836569ba017378cabbb19782aa63b10"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u v w\n\nabbrev FrasserFlag {P : Type u} {B : Type v} (I : P → B → Prop) :=\n  {f : P × B // I f.1 f.2}\n\nabbrev FrasserExpandedFlagVertex {P : Type u} {B : Type v} (I : P → B → Prop) (K : ℕ) :=\n  (P × Fin K) ⊕ FrasserFlag I\n\nabbrev frasserExpandedFlagAdj {P : Type u} {B : Type v} {I : P → B → Prop} {K : ℕ} :\n    FrasserExpandedFlagVertex I K → FrasserExpandedFlagVertex I K → Prop\n  | .inl x, .inl y => x.1 = y.1 ∧ x ≠ y\n  | .inl x, .inr f => x.1 = f.val.1\n  | .inr f, .inl x => x.1 = f.val.1\n  | .inr f, .inr g => f.val.2 = g.val.2 ∧ f ≠ g\n\nabbrev frasserExpandedFlagGraph {P : Type u} {B : Type v} (I : P → B → Prop) (K : ℕ) :\n    SimpleGraph (FrasserExpandedFlagVertex I K) where\n  Adj := frasserExpandedFlagAdj\n  symm := ⟨by\n    rintro (x | f) (y | g) h\n    · exact ⟨h.1.symm, h.2.symm⟩\n    · exact h\n    · exact h\n    · exact ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨by rintro (x | f) h <;> exact h.2 rfl⟩\n\nabbrev frasserVertexCutSizes {V : Type w} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :\n    Set ℕ :=\n  {n | ∃ cut : Finset V, cut.card = n ∧\n    ((Finset.univ \\ cut).card ≤ 1 ∨ ¬ (G.induce {x | x ∉ cut}).Preconnected)}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (P : Type u) (B : Type v) (I : P → B → Prop) (K k : ℕ)\n    [Fintype P] [Finite B] [Nonempty P] [DecidableEq (FrasserExpandedFlagVertex I K)],\n    Nat.card P = Nat.card B →\n    3 ≤ k →\n    (∀ ⦃p q : P⦄, p ≠ q → ∃! b : B, I p b ∧ I q b) →\n    (∀ b : B, Nat.card {p : P // I p b} = k) →\n    0 < K →\n    letI : Fintype (FrasserFlag I) := Fintype.ofFinite _\n    let G := frasserExpandedFlagGraph I K\n    sInf (frasserVertexCutSizes G) = k ∧\n      IsGreatest {n : ℕ | G.IsEdgeConnected n} (min (k + K - 1) (k * (k - 1))) ∧\n      G.girth = 3\n",
+    "state": "preparing",
+    "target_digest": "7a55e5615da154f478969efd9cd700fb271362af58b1a60b6747520f5e608b31"
+  },
+  "target_id": "proposition"
+}

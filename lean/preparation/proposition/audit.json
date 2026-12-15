@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "K=1 时点团是单个顶点，上下界与路径论证仍成立。k=3 时少于三个删除仍连通，三个过同一点的旗实现断开。",
+      "clause": "vertex-connectivity",
+      "conclusion": "删除某点的 k 个旗会隔离该点团，别的点团仍在，故上界可达。对不同点 p,q，先将唯一公共区组配给自身，其余 k−1 个过 p 区组和过 q 区组双射配对。公共区组经两个旗直连两端克隆。对一对异区组 b,c，经 p 的 b 旗、交点 x 的 b 旗、x 的任一克隆、x 的 c 旗、q 的 c 旗到 q 的克隆。x 与 p,q 均不同。各配对使用的区组互不重叠，若两配对复用中间点 x，则两不同区组都含 p,x，违反唯一性。因此 k 条路径内部顶点互不重叠。删少于 k 个顶点时，任意两剩余克隆仍可连通，同一点的剩余克隆直接相邻。对任一剩余旗，它的区组有 k 个互不相交的“区组旗、对应点的一个克隆”二元组，至少一组完全幸存。从该旗可在区组团内到幸存旗，再到克隆。全图至少有 k 个旗和另两个克隆，删少于 k 个顶点不能只剩一个。故割的最小大小恰为 k。",
+      "definitions": "以有限顶点集 C 为割。若诱导补图不 Preconnected 或剩余顶点至多一个，则收录 |C|。sInf 取这些自然数的最小值。",
+      "dependencies": "Target.lean 29–44。上游 FrasserFlagConnectivity.lean 93–234、238–299、908–933 使用配对路径和旗到克隆可达性。上游 MutualVisibility/Model.lean 109–117 的 Separates 与 frasserVertexCutSizes 的割谓词相同。有限顶点集决定割大小，Fintype 枚举与可判等实例只用于表示。",
+      "hypotheses": "点和区组等势，每区组恰有 k 个点，任意两异点恰有一个公共区组。有限性与 v≥1 保证存在区组，继而 v≥k≥3。对任意 p，经 p 的各区组把其余点划分为大小 k−1 的集合，故 r_p(k−1)=v−1。因 k−1>0，各 r_p 相等。数旗得 vr=vk，所以 r=k 且 v=k(k−1)+1。不同区组至多交于一点，固定区组的 k 个点各有 k−1 个别的区组，这些名单互不重叠，共有 v−1 个，因此任意异区组恰交一点。点团存在是因为 0∈Fin K。区组的 k 个旗与 k 个不同点的各一个克隆可一一配对。",
+      "nonvacuity": "Fano 平面给出 k=3 的实例。以 F₂³ 的七个非零向量为点，区组为 {a,b,a+b}。任一异点对唯一决定一个这样的三元组，每个三元组含三对，故有 21/3=7 个区组。任取 K≥1 都得到实例。一般假设下有 v(k+K) 个顶点，且 v=k(k−1)+1。",
+      "quantifiers": "对每个有限非空的对称指标一设计，统一量化点型 P、区组型 B 和关联 I，以及所有自然数 k≥3 和 K>0。这与源文任取整数 K≥1 等价。",
+      "scope_and_credit": "原文 §6.5 第 21 页明确问点连通度。Theorem 4.1 给出图连通。最小点割的精确值与证明由 Trureturing 的 vertexConnectivity_eq 及 symmetricDesign_connectivity 第一项给出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K=1 得 c=k。k=3 得 c=min(K+2,6)。两候选在 K=(k−1)² 相等，再增大 K 时 c=k(k−1)。删边阈值用严格小于 c，删 c 条边可以断开。",
+      "clause": "edge-connectivity",
+      "conclusion": "令 c=min(k+K−1,k(k−1))。单个克隆的边界有 K−1 条团内边和 k 条到本点旗的边。C_p 和该点全部旗构成的顶点集的边界有 k(k−1) 条边，每个过 p 区组贡献 k−1 条旗间边。两侧均非空，因此阈值不能超过 c。反向任取非平凡顶点二分，记 E 为跨边集。若某点团被分开，团内至少 K−1 条跨边，本点的每个旗还各给一条跨边。否则各点团同侧。若某拆分的区组旗团中有旗与对应点团异侧，旗团内至少 k−1 条跨边，加上该旗的 K 条跨边。若所有区组旗团也各自同侧，则用点与区组的关联图计数。两点团异侧时，公共区组给一条关联路径，其他 k−1 对区组通过各自交点给 k−1 条关联路径。这些路径用到的关联互不重叠，每条路径至少出现一个异侧的点与区组关联，即 K 条跨边。如果所有点团同侧，非平凡性保证有一个区组旗团在对侧，它给出 kK 条跨边。此时 |E|≥kK≥k+K−1。余下情形存在拆分区组旗团，且每个拆分区组的旗都与对应点团同侧。令 A 为一侧的点，Aᶜ 为另一侧，二者均非空。每个跨侧点对在其唯一公共区组内提供 m=min(K,k−1) 次计数。公共区组拆分时用该对的旗间边承载 m 次，该边只对应这一点对。公共区组完整时取与旗团异侧的端点，其旗到该点团有 m 条可选跨边，各承载一次，固定一条此类边至多被同区组中的 k−1 个对端点复用。于是 (k−1)|E|≥m|A||Aᶜ|≥m(v−1)=mk(k−1)，中间不等式由 (|A|−1)(|Aᶜ|−1)≥0 得出。所以 |E|≥km。当 K≤k−1 时 km=kK≥k+K−1，当 K≥k−1 时 km=k(k−1)。各情形均得到 |E|≥c。若删去少于 c 条边能断开图，取删边后一个连通分量，其全部边界都在删除集内，矛盾。较小的候选割恰有 c 条边，故 c 可作阈值且任何 n>c 失效。",
+      "definitions": "SimpleGraph.IsEdgeConnected n 量化删除少于 n 条无向边后的所有顶点对可达性。IsGreatest 要求所给阈值本身属于集合，且所有可行阈值不超过它。有限图有顶点，故删除后 Preconnected 与题面的连通性相符。",
+      "dependencies": "Target.lean 45。上游 FrasserFlagConnectivity.lean 403–722 给出各类跨边计数，724–765 由连通分量应用下界，784–848 给出两个上界并组成 IsGreatest，908–933 应用于原设计族。",
+      "hypotheses": "点和区组等势，每区组恰有 k 个点，任意两异点恰有一个公共区组。有限性与 v≥1 保证存在区组，继而 v≥k≥3。对任意 p，经 p 的各区组把其余点划分为大小 k−1 的集合，故 r_p(k−1)=v−1。因 k−1>0，各 r_p 相等。数旗得 vr=vk，所以 r=k 且 v=k(k−1)+1。不同区组至多交于一点，固定区组的 k 个点各有 k−1 个别的区组，这些名单互不重叠，共有 v−1 个，因此任意异区组恰交一点。所有计数在有限集合上。k≥3、K≥1 保证自然数式 k+K−1 和 k−1 与正文的整数减法相符。",
+      "nonvacuity": "Fano 平面给出 k=3 的实例。以 F₂³ 的七个非零向量为点，区组为 {a,b,a+b}。任一异点对唯一决定一个这样的三元组，每个三元组含三对，故有 21/3=7 个区组。任取 K≥1 都得到实例。一般假设下有 v(k+K) 个顶点，且 v=k(k−1)+1。",
+      "quantifiers": "对每个有限非空的对称指标一设计，统一量化点型 P、区组型 B 和关联 I，以及所有自然数 k≥3 和 K>0。这与源文任取整数 K≥1 等价。",
+      "scope_and_credit": "原文 §6.5 第 21 页明确问边连通度。Theorem 4.1 的度数给出单点割上界。完整值及下界由 Trureturing 的 edgeConnectivity_eq 和 symmetricDesign_connectivity 第二项给出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K=1、k=3 时区组的全部三个旗构成所需三角形。上游条件式引理还适用 K=0，冻结的三项命题仍取 K≥1。",
+      "clause": "girth",
+      "conclusion": "选区组 b 的三个不同点 p,q,r，三旗 (p,b)、(q,b)、(r,b) 互不相同，按 Class III 两两相邻。它们构成长度三的圈。简单图没有环或平行边，因而没有长度一或二的圈，girth=3。",
+      "definitions": "SimpleGraph.girth 取最短圈长。此处通过三角形保证有圈，图的无向简单性保证圈长至少三。",
+      "dependencies": "Target.lean 16–27、37–46。上游 FrasserFlagConnectivity.lean 50–66 构造长度三的 IsCycle 并应用 girth_le_length 和 three_le_girth，908–933 取得区组中的三个点后调用它。",
+      "hypotheses": "点和区组等势，每区组恰有 k 个点，任意两异点恰有一个公共区组。有限性与 v≥1 保证存在区组，继而 v≥k≥3。对任意 p，经 p 的各区组把其余点划分为大小 k−1 的集合，故 r_p(k−1)=v−1。因 k−1>0，各 r_p 相等。数旗得 vr=vk，所以 r=k 且 v=k(k−1)+1。不同区组至多交于一点，固定区组的 k 个点各有 k−1 个别的区组，这些名单互不重叠，共有 v−1 个，因此任意异区组恰交一点。证明只需一个含三个不同点的区组。它由 B 非空及区组大小 k≥3 导出，非空性由 Nat.card P = Nat.card B 与 P 非空导出。",
+      "nonvacuity": "Fano 平面给出 k=3 的实例。以 F₂³ 的七个非零向量为点，区组为 {a,b,a+b}。任一异点对唯一决定一个这样的三元组，每个三元组含三对，故有 21/3=7 个区组。任取 K≥1 都得到实例。一般假设下有 v(k+K) 个顶点，且 v=k(k−1)+1。",
+      "quantifiers": "对每个有限非空的对称指标一设计，统一量化点型 P、区组型 B 和关联 I，以及所有自然数 k≥3 和 K>0。这与源文任取整数 K≥1 等价。",
+      "scope_and_credit": "原文 §6.5 第 21 页明确问围长。Lemma 2.1(iv) 与 Definition 3.1 Class III 已直接蕴含该数值，论文未单列等式。Trureturing 的 girth_eq_three_of_block 及 symmetricDesign_connectivity 第三项提供形式化。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eb8390a5e7378974e150fc359ee7e8894bf62eeb47aa004f1f6345e4f16c39f0",
+  "repository": "lean4human/L4H-20261214-224145-27FB-ExpandedFlagGraphConnectivityAndGirth",
+  "reviewer_operation": "site-review-N2Pvzba_EQMdfumIgIy2dI97zez98YzNl3o-ntldOXM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 23 页，从 PDF 复提的版面文本与 paper.txt 逐字节相同。§6.5 第 21 页问题四全文明确枚举三项，§2.1、§3.1、Definition 3.1 和 Theorem 4.1 确定原构造族与全称参数。Problem 4 还邀请研究 “other structural properties of the constructed families”。该段未指定其余性质与所求结论，三项冻结目标只覆盖逐字列举的点连通度、边连通度和围长。全文的这一开放范围继续保留。 §6.5 Problems 1–3、5 与 §6.4 的分类提问各有独立语境。论文已直接蕴含围长，并给出连通、正则和测地结果，两个最小割的精确值来自所引后续解答。",
+  "source_digest": "84220c993a867b38672351a2d57e4f4f0836569ba017378cabbb19782aa63b10",
+  "target_id": "proposition"
+}
